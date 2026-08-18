@@ -1,6 +1,8 @@
--- This Script is Part of the Prometheus Obfuscator by Levno_710
+-- This Script is Part of the Prometheus Obfuscator by levno-710
 --
 -- ast.lua
+--
+-- This Script provides the Abstract Syntax Tree (AST) for Prometheus.
 
 local Ast = {}
 
@@ -37,7 +39,7 @@ local AstKind = {
 
 	-- Assignment Index
 	AssignmentIndexing = "AssignmentIndexing";
-	AssignmentVariable = "AssignmentVariable";  
+	AssignmentVariable = "AssignmentVariable";
 
 	-- Expression Nodes
 	BooleanExpression = "BooleanExpression";
@@ -76,6 +78,8 @@ local AstKind = {
 
 	-- Misc
 	NopStatement = "NopStatement";
+
+	IfElseExpression = "IfElseExpression";
 }
 
 local astKindExpressionLookup = {
@@ -141,6 +145,16 @@ end
 function Ast.NopStatement()
 	return {
 		kind = AstKind.NopStatement;
+	}
+end
+
+function Ast.IfElseExpression(condition, true_value, elseifs, false_value)
+	return {
+		kind = AstKind.IfElseExpression,
+		condition = condition,
+		true_value = true_value,
+		elseifs = elseifs,
+		false_value = false_value
 	}
 end
 
@@ -758,7 +772,7 @@ end
 function Ast.VariableExpression(scope, id)
 	scope:addReference(id);
 	return {
-		kind = AstKind.VariableExpression, 
+		kind = AstKind.VariableExpression,
 		scope = scope,
 		id = id,
 		getName = function(self)
@@ -770,7 +784,7 @@ end
 function Ast.AssignmentVariable(scope, id)
 	scope:addReference(id);
 	return {
-		kind = AstKind.AssignmentVariable, 
+		kind = AstKind.AssignmentVariable,
 		scope = scope,
 		id = id,
 		getName = function(self)

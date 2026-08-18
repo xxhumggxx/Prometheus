@@ -1,4 +1,4 @@
--- This Script is Part of the Prometheus Obfuscator by Levno_710
+-- This Script is Part of the Prometheus Obfuscator by levno-710
 --
 -- WrapInFunction.lua
 --
@@ -23,9 +23,7 @@ WrapInFunction.SettingsDescriptor = {
 	}
 }
 
-function WrapInFunction:init(settings)
-	
-end
+function WrapInFunction:init(_) end
 
 function WrapInFunction:apply(ast)
 	for i = 1, self.Iterations, 1 do

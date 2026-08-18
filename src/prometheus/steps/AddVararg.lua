@@ -1,4 +1,4 @@
--- This Script is Part of the Prometheus Obfuscator by Levno_710
+-- This Script is Part of the Prometheus Obfuscator by levno-710
 --
 -- AddVararg.lua
 --
@@ -13,12 +13,9 @@ local AddVararg = Step:extend();
 AddVararg.Description = "This Step Adds Vararg to all Functions";
 AddVararg.Name = "Add Vararg";
 
-AddVararg.SettingsDescriptor = {
-}
+AddVararg.SettingsDescriptor = {}
 
-function AddVararg:init(settings)
-	
-end
+function AddVararg:init(_) end
 
 function AddVararg:apply(ast)
 	visitast(ast, nil, function(node)

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prometheus &mdash; Local Lua Obfuscator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Prometheus <span class="tag">local obfuscator</span></h1>
+      <div id="luaStatus" class="lua-status"></div>
+    </header>
+
+    <main>
+      <section class="panel input-panel">
+        <div class="panel-head">
+          <h2>Source</h2>
+          <div class="row">
+            <label class="file-btn">
+              Open .lua<input type="file" id="fileInput" accept=".lua,.luau,.txt" hidden />
+            </label>
+          </div>
+        </div>
+        <textarea id="code" spellcheck="false" placeholder="Paste Lua code here, or drag &amp; drop a .lua file..."></textarea>
+        <div id="dropHint" class="drop-hint">Drop .lua file to load</div>
+      </section>
+
+      <section class="panel config-panel">
+        <div class="panel-head"><h2>Configuration</h2></div>
+
+        <div class="field">
+          <label for="preset">Preset</label>
+          <select id="preset"></select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="luaVersion">Target</label>
+            <select id="luaVersion">
+              <option value="Lua51">Lua 5.1</option>
+              <option value="LuaU">LuaU</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="seed">Seed <span class="hint">(0 = random each build)</span></label>
+            <input type="number" id="seed" value="0" />
+          </div>
+        </div>
+
+        <div class="field bench-field">
+          <label class="checkbox">
+            <input type="checkbox" id="benchmark" /> Run runtime benchmark
+            <span class="hint">(executes the script locally)</span>
+          </label>
+          <input type="number" id="benchIters" value="20" min="1" max="1000" title="iterations" />
+        </div>
+
+        <div class="steps-head">
+          <h3>Pipeline steps <span class="hint">(order matters, applied top&rarr;bottom)</span></h3>
+          <div class="row">
+            <select id="addStepSelect"></select>
+            <button id="addStepBtn" class="btn small">+ Add</button>
+          </div>
+        </div>
+        <div id="stepList" class="step-list"></div>
+
+        <button id="obfuscateBtn" class="btn primary big">Obfuscate</button>
+      </section>
+
+      <section class="panel output-panel">
+        <div class="panel-head">
+          <h2>Output</h2>
+          <div class="row">
+            <button id="copyBtn" class="btn small" disabled>Copy</button>
+            <button id="downloadBtn" class="btn small" disabled>Download .lua</button>
+          </div>
+        </div>
+        <div id="stats" class="stats"></div>
+        <textarea id="output" spellcheck="false" readonly placeholder="Obfuscated output appears here..."></textarea>
+        <details class="log-box">
+          <summary>Obfuscation log</summary>
+          <pre id="log"></pre>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      Local tool &mdash; nothing leaves your machine. Based on
+      <a href="https://github.com/prometheus-lua/Prometheus" target="_blank" rel="noreferrer">Prometheus by Elias Oelschner</a>.
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

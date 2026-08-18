@@ -1,4 +1,4 @@
--- This Script is Part of the Prometheus Obfuscator by Levno_710
+-- This Script is Part of the Prometheus Obfuscator by levno-710
 --
 -- namegenerators/number.lua
 --
@@ -6,6 +6,6 @@
 
 local PREFIX = "_";
 
-return function(id, scope)
+return function(id, _)
 	return PREFIX .. tostring(id);
 end
