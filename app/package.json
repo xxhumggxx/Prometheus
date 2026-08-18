@@ -1,0 +1,16 @@
+{
+  "name": "prometheus-local-webapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local web UI for the Prometheus Lua obfuscator (wraps cli.lua). Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Prometheus",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node test/roundtrip.test.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

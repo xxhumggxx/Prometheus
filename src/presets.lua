@@ -117,4 +117,46 @@ return {
 			{ Name = "WrapInFunction", Settings = {} },
 		},
 	},
+
+	-- Maximum obfuscation. Stacks multiple encryption / VM / anti-analysis
+	-- layers. Highest protection, highest performance cost. Added on top of the
+	-- original Prometheus presets.
+	["Maximum"] = {
+		LuaVersion = "Lua51",
+		VarNamePrefix = "",
+		NameGenerator = "MangledShuffled",
+		PrettyPrint = false,
+		Seed = 0,
+		Steps = {
+			{ Name = "OpaquePredicates", Settings = { Count = 5 } },
+			{ Name = "EncryptStrings", Settings = {} },
+			{ Name = "Vmify", Settings = {} },
+			{
+				Name = "AntiTamper",
+				Settings = {
+					UseDebug = false,
+				},
+			},
+			{ Name = "AntiDebug", Settings = { Mode = "error", DetectHooks = true } },
+			{ Name = "EncryptStrings", Settings = {} },
+			{ Name = "Vmify", Settings = {} },
+			{
+				Name = "ConstantArray",
+				Settings = {
+					Threshold = 1,
+					StringsOnly = true,
+					Shuffle = true,
+					Rotate = true,
+					LocalWrapperThreshold = 0,
+				},
+			},
+			{
+				Name = "NumbersToExpressions",
+				Settings = {
+					NumberRepresentationMutation = true,
+				},
+			},
+			{ Name = "WrapInFunction", Settings = {} },
+		},
+	},
 }

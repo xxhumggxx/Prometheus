@@ -15,4 +15,10 @@ return {
 	NumbersToExpressions = require("prometheus.steps.NumbersToExpressions"),
 	AddVararg = require("prometheus.steps.AddVararg"),
 	WatermarkCheck = require("prometheus.steps.WatermarkCheck"),
+	-- Watermarking / fingerprinting (prompt 3f). Present in the source tree but
+	-- previously unregistered, so it was not selectable from configs.
+	Watermark = require("prometheus.steps.Watermark"),
+	-- Extended steps added on top of Prometheus:
+	AntiDebug = require("prometheus.steps.AntiDebug"),           -- prompt 3d
+	OpaquePredicates = require("prometheus.steps.OpaquePredicates"), -- prompt 3c
 }
